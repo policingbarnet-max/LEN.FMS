@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEN Force Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('car.png') center/cover fixed no-repeat;
+            color: #ffffff;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            background-image: url('fms.png.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .hero-top {
+            width: 100%;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.65);
+            box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .hero-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-dropdown-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0;
+            margin: 0;
+            color: inherit;
+            text-decoration: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .hero-dropdown-btn::after {
+            content: '▼';
+            font-size: 0.65em;
+            opacity: 0.8;
+        }
+
+        .hero-dropdown-btn.active::after {
+            transform: rotate(180deg);
+        }
+
+        .hero-dropdown-content {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            display: none;
+            min-width: 160px;
+            background: #0d1b2a;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .hero-dropdown-content.show {
+            display: block;
+        }
+
+        .hero-dropdown-item {
+            padding: 8px 12px;
+            color: #f3f3f3;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .hero-dropdown-item:hover {
+            background: #1e3a5f;
+            color: #ffffff;
+        }
+
+
+        .hero-link {
+            color: #f3f3f3;
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            opacity: 0.9;
+        }
+
+        .hero-logout {
+            display: inline-flex;
+            align-items: center;
+            width: auto;
+            color: #ffffff;
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .hero-logout:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .hero-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 24px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 5vw, 6rem);
+            line-height: 0.95;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.05em;
+            font-weight: 900;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: #dcdcdc;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            margin: 1.2rem 0 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            min-width: 180px;
+            padding: 14px 18px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .hero-button.primary {
+            background: #0d3d7f;
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+
+        .hero-button.secondary {
+            background: rgba(255, 255, 255, 0.07);
+            color: #ffffff;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .title {
+            text-align: center;
+            color: #1e3a5f;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(30, 58, 95, 0.8);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #4a6fa5;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0d1b2a;
+            border: 1px solid #1e3a5f;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #4a6fa5;
+            box-shadow: 0 0 10px rgba(74, 111, 165, 0.3);
+        }
+
+        input::placeholder {
+            color: #4a6fa5;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #1e3a5f;
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: #2a4a73;
+            box-shadow: 0 0 15px rgba(30, 58, 95, 0.5);
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 20px;
+            color: #4a6fa5;
+            font-size: 14px;
+        }
+
+        .link a {
+            color: #1e3a5f;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .link a:hover {
+            color: #4a6fa5;
+            text-shadow: 0 0 10px rgba(74, 111, 165, 0.5);
+        }
+
+        #loginForm,
+        #registerForm {
+            width: min(100%, 420px);
+            margin: 8vh auto;
+            padding: 36px;
+            background: rgba(6, 12, 20, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 28px;
+            box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(14px);
+        }
+
+        #loginForm button,
+        #registerForm button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .auth-brand {
+            display: inline-block;
+            color: #a8d6ff;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            font-size: 11px;
+            margin-bottom: 16px;
+            opacity: 0.95;
+        }
+
+        .auth-title {
+            font-size: 2.7rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: -0.03em;
+        }
+
+        .auth-subtitle {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #9eb4d5;
+            opacity: 0.9;
+        }
+
+        .auth-note {
+            margin-bottom: 24px;
+            color: #dce7ff;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            opacity: 0.95;
+        }
+
+        .auth-note label {
+            display: grid;
+            gap: 0.8rem;
+            align-items: flex-start;
+        }
+
+        .auth-note input[type="checkbox"] {
+            width: auto;
+            accent-color: #5865f2;
+            margin-right: 0.5rem;
+        }
+
+
+        .error {
+            background: #2a1a1a;
+            border: 1px solid #5f1e1e;
+            color: #ff6b6b;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        .success {
+            background: #1a2a1a;
+            border: 1px solid #1e5f2a;
+            color: #6bff6b;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 48px;
+            color: #1e3a5f;
+            margin-bottom: 10px;
+        }
+
+        /* Home Page Styles */
+        .welcome-text {
+            text-align: center;
+            color: #4a6fa5;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .topnav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #000000;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: #d8d8d8;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: default;
+        }
+
+        .nav-logout-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 10px 18px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .nav-logout-btn:hover {
+            background: #2a4a73;
+        }
+
+        .profile-title {
+            text-align: center;
+            color: #ffffff;
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .profile-subtitle {
+            text-align: center;
+            color: #4a6fa5;
+            font-size: 15px;
+            margin-top: 12px;
+        }
+
+        .profile-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(140px, 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .profile-actions button {
+            background: #1e3a5f;
+            border: 1px solid #4a6fa5;
+            border-radius: 10px;
+            color: #ffffff;
+            padding: 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-actions button:hover {
+            background: #2a4a73;
+        }
+
+        /* Department Page Styles */
+        .dept-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .dept-header .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .dept-header h2 {
+            color: #ffffff;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .dept-header p {
+            color: #4a6fa5;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid #1e3a5f;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #1e3a5f;
+        }
+
+        .user-info {
+            background: #0d1b2a;
+            border: 1px solid #1e3a5f;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .user-info p {
+            color: #4a6fa5;
+            font-size: 14px;
+        }
+
+        .user-info span {
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .dept-content {
+            text-align: center;
+            padding: 20px;
+            color: #4a6fa5;
+        }
+
+        .dept-content p {
+            margin-bottom: 10px;
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .dropdown-btn {
+            width: 100%;
+            padding: 14px;
+            background: #1e3a5f;
+            border: 2px solid #4a6fa5;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-btn:hover {
+            background: #2a4a73;
+            box-shadow: 0 0 15px rgba(74, 111, 165, 0.5);
+        }
+
+        .dropdown-btn::after {
+            content: "▼";
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-btn.active::after {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            display: none;
+            background: #0d1b2a;
+            border: 2px solid #1e3a5f;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            overflow: hidden;
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 15px;
+            color: #4a6fa5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #1e3a5f;
+            font-size: 14px;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: #1e3a5f;
+            color: #ffffff;
+        }
+
+        .dropdown-item .sub-label {
+            font-size: 12px;
+            color: #6a8fc5;
+            display: block;
+            margin-top: 3px;
+        }
+
+        /* Unit MDT Page Styles */
+        .mdt-section {
+            margin-bottom: 20px;
+        }
+
+        .mdt-section label {
+            text-align: left;
+            margin-bottom: 8px;
+        }
+
+        .mdt-page-header {
+            max-width: 900px;
+            margin: 0 auto 28px;
+            padding: 28px 32px;
+            text-align: center;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(10px);
+        }
+
+        .mdt-page-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+        }
+
+        .mdt-page-header p {
+            max-width: 760px;
+            margin: 0 auto;
+            font-size: 0.96rem;
+            line-height: 1.8;
+            color: #b8c6d8;
+            opacity: 0.9;
+        }
+
+        .mdt-card {
+            max-width: 760px;
+            margin: 0 auto 30px;
+            padding: 32px;
+            background: rgba(15, 20, 28, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 22px;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.35);
+        }
+
+        .field-note {
+            margin-top: 8px;
+            color: #8fa2ba;
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .callsign-display {
+            background: #0d1b2a;
+            border: 2px solid #1e3a5f;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .callsign-display .label {
+            color: #4a6fa5;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .callsign-display .callsign {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .book-on-btn {
+            background: #3498db;
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 14px;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .book-on-btn:hover {
+            background: #2980b9;
+            box-shadow: 0 0 15px rgba(52, 152, 219, 0.5);
+        }
+
+        .mdt-back-btn {
+            background: transparent;
+            border: 1px solid #1e3a5f;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            width: auto;
+            display: inline-block;
+        }
+
+        .mdt-back-btn:hover {
+            background: #1e3a5f;
+        }
+
+        /* Civilians Page Styles */
+        .call-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .call-item {
+            background: #0d1b2a;
+            border: 1px solid #1e3a5f;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .call-item:hover {
+            background: #1e3a5f;
+            border-color: #4a6fa5;
+        }
+
+        .call-item .call-id {
+            color: #4a6fa5;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .call-item .call-desc {
+            color: #ffffff;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .call-item .call-status {
+            font-size: 12px;
+            margin-top: 8px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .call-item .call-status.pending {
+            background: #5f1e1e;
+            color: #ff6b6b;
+        }
+
+        .call-item .call-status.completed {
+            background: #1e5f2a;
+            color: #6bff6b;
+        }
+
+        .new-call-btn {
+            background: #27ae60;
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 12px;
+            width: 100%;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .new-call-btn:hover {
+            background: #2ecc71;
+            box-shadow: 0 0 15px rgba(46, 204, 113, 0.5);
+        }
+
+        .complete-btn {
+            background: #e74c3c;
+            border: none;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 6px 12px;
+            margin-top: 8px;
+        }
+
+        .complete-btn:hover {
+            background: #c0392b;
+        }
+
+    </style>
+        <!-- Login Form -->
+        <div id="loginForm">
+            <div class="auth-header">
+                <div class="auth-brand">London Emergency Network</div>
+                <div class="auth-title">Login</div>
+                <div class="auth-subtitle">London Emergency Network</div>
+            </div>
+
+            <div class="auth-note">
+                <label>
+                    <input type="checkbox" id="rememberMe" checked>
+                    Stay logged in on this device for 60 days (or until logging out) and agree to the placement of functional cookies.
+                </label>
+            </div>
+
+            <div class="error" id="loginError"></div>
+            <div class="success" id="loginSuccess"></div>
+            
+            <div class="form-group">
+                <label for="loginUsername">Roleplay Name</label>
+                <input type="text" id="loginUsername" placeholder="Enter your roleplay name">
+            </div>
+            
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password">
+            </div>
+            
+            <button onclick="login()">Login</button>
+            
+            <div class="link">
+                Don't have an account? <a href="#" onclick="showRegister()">Create Account</a>
+            </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerForm" class="hidden">
+            <div class="error" id="registerError"></div>
+            <div class="success" id="registerSuccess"></div>
+            
+            <div class="form-group">
+                <label for="registerUsername">Roleplay Name</label>
+                <input type="text" id="registerUsername" placeholder="Enter your roleplay name">
+            </div>
+            
+            <div class="form-group">
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword" placeholder="Create a password">
+            </div>
+            
+            <div class="form-group">
+                <label for="registerConfirm">Confirm Password</label>
+                <input type="password" id="registerConfirm" placeholder="Confirm your password">
+            </div>
+            
+            <button onclick="register()">Create Account</button>
+            
+            <div class="link">
+                Already have an account? <a href="#" onclick="showLogin()">Login</a>
+            </div>
+        </div>
+
+        <!-- Home Page -->
+        <div id="homePage" class="hidden">
+            <div class="hero">
+                <div class="hero-inner">
+                    <div class="hero-top">
+                        <div class="hero-links">
+                            <div class="hero-dropdown">
+                                <button type="button" class="hero-link hero-dropdown-btn" onclick="toggleDropdown('cadDropdownMenu')">CAD</button>
+                                <div class="hero-dropdown-content" id="cadDropdownMenu">
+                                    <div class="hero-dropdown-item" onclick="alert('CAD selected')">CAD</div>
+                                    <div class="hero-dropdown-item" onclick="alert('CADs List selected')">CADs List</div>
+                                    <div class="hero-dropdown-item" onclick="alert('Crimes selected')">Crimes</div>
+                                    <div class="hero-dropdown-item" onclick="alert('Themes selected')">Themes</div>
+                                </div>
+                            </div>
+                            <div class="hero-dropdown">
+                                <button type="button" class="hero-link hero-dropdown-btn" onclick="toggleDropdown('mdtDropdownMenu')">MDT</button>
+                                <div class="hero-dropdown-content" id="mdtDropdownMenu">
+                                    <div class="hero-dropdown-item" onclick="selectMDT('Unit MDT'); toggleDropdown('mdtDropdownMenu')">Unit MDT</div>
+                                    <div class="hero-dropdown-item" onclick="selectMDT('Civilians'); toggleDropdown('mdtDropdownMenu')">Civilians</div>
+                                    <div class="hero-dropdown-item" onclick="selectMDT('Custody'); toggleDropdown('mdtDropdownMenu')">Custody</div>
+                                    <div class="hero-dropdown-item" onclick="selectMDT('Open CADs'); toggleDropdown('mdtDropdownMenu')">Open CADs</div>
+                                </div>
+                            </div>
+                            <a class="hero-link" href="#">PNC</a>
+                            <a class="hero-link" href="#">My FMS</a>
+                            <a class="hero-link" href="#">Misc</a>
+                        </div>
+                        <button class="hero-logout" onclick="logout()">Log out ⏻</button>
+                    </div>
+
+                    <div class="hero-center">
+                        <div class="hero-title">London Emergency Network</div>
+                        <div class="hero-subtitle">British ER:LC Roleplay</div>
+                        <div class="hero-buttons">
+                            <button class="hero-button primary" onclick="handleDataRequest()">Join our Discord</button>
+                            <button class="hero-button secondary" onclick="handleLogoutOtherDevices()">Apply to Join Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unit MDT Page -->
+        <div id="unitMDTPage" class="hidden">
+            <button class="mdt-back-btn" onclick="showHome()">← Back to Home</button>
+
+            <div class="mdt-page-header">
+                <h1>MDT - Book On</h1>
+                <p>There is not currently a patrol event ongoing for which you have a duty booked, but you can still book onto the CAD directly below.</p>
+            </div>
+
+            <div class="mdt-card">
+                <div class="mdt-section">
+                    <label>Detailed Callsign Selector</label>
+                    <div class="dropdown">
+                        <button id="callsignGroupButton" class="dropdown-btn" onclick="toggleDropdown('callsignGroupDropdown')">-- Callsign Groups --</button>
+                        <div class="dropdown-content" id="callsignGroupDropdown">
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - AW Proactive Q-Car', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - AW Proactive Q-Car</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - Area Car (A)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - Area Car (A)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - BCU Senior Supervision (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - BCU Senior Supervision (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - BTRV (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - BTRV (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - Carrier (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - Carrier (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - Cell Van (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - Cell Van (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - Duty Inspectors (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - Duty Inspectors (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - Duty Sergeants (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - Duty Sergeants (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - Duty Sergeants 2 (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - Duty Sergeants 2 (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - IRV - East (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - IRV - East (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - IRV - North (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - IRV - North (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - IRV - South (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - IRV - South (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - IRV - West (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - IRV - West (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - Minibus (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - Minibus (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - Q-Car (AW)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - Q-Car (AW)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - Safer Neighbourhoods Team', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - Safer Neighbourhoods Team</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - MO8 - Marked - Non TPAC (ON)', 'ON'); toggleDropdown('callsignGroupDropdown')">MPS - MO8 - Marked - Non TPAC (ON)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - MO8 - Marked - TPAC (ON)', 'ON'); toggleDropdown('callsignGroupDropdown')">MPS - MO8 - Marked - TPAC (ON)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - MO8 - Unmarked (ON)', 'ON'); toggleDropdown('callsignGroupDropdown')">MPS - MO8 - Unmarked (ON)</button>
+                            <button type="button" class="dropdown-item" onclick="selectDivision('MPS - ERPT - TPAC Area Car (A)', 'AW'); toggleDropdown('callsignGroupDropdown')">MPS - ERPT - TPAC Area Car (A)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mdt-section">
+                    <label for="callsignInput">Callsign</label>
+                    <input type="text" id="callsignInput" placeholder="Enter or select a callsign">
+                    <p class="field-note">If the callsign is already booked on CAD, you will be added to it.</p>
+                </div>
+
+                <div class="mdt-section">
+                    <label for="vehicleType">Vehicle Type</label>
+                    <input type="text" id="vehicleType" placeholder="Enter vehicle type (e.g., BMW X5, Ford Focus)">
+                </div>
+
+                <button type="button" class="book-on-btn" onclick="bookOn(); return false;">Book on</button>
+            </div>
+        </div>
+
+        <!-- Civilians Page -->
+        <div id="civiliansPage" class="hidden">
+            <button class="mdt-back-btn" onclick="showHome()">← Back to Home</button>
+            
+            <h2 style="color: #ffffff; text-align: center; margin-bottom: 20px;">Civilians</h2>
+            
+            <button class="new-call-btn" onclick="createNewCall()">+ Create New Call</button>
+            
+            <div class="call-list" id="callList">
+                <!-- Calls will be displayed here -->
+            </div>
+        </div>
+
+        <!-- Custody Page -->
+        <div id="custodyPage" class="hidden">
+            <button class="mdt-back-btn" onclick="showHome()">← Back to Home</button>
+            
+            <h2 style="color: #ffffff; text-align: center; margin-bottom: 20px;">Custody</h2>
+            
+            <div class="dept-content">
+                <p>Custody tools and detainee management will appear here.</p>
+            </div>
+        </div>
+
+        <!-- Open CADs Page -->
+        <div id="openCADsPage" class="hidden">
+            <button class="mdt-back-btn" onclick="showHome()">← Back to Home</button>
+            
+            <h2 style="color: #ffffff; text-align: center; margin-bottom: 20px;">Open CADs</h2>
+            
+            <div class="dept-content">
+                <p>Open CAD incidents and actions will appear here.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const LOGIN_EXPIRY_MS = 60 * 24 * 60 * 60 * 1000;
+
+        function getCurrentUser() {
+            const raw = localStorage.getItem('len_currentUser');
+            if (!raw) return null;
+
+            try {
+                const user = JSON.parse(raw);
+                if (!user || !user.expiresAt) {
+                    localStorage.removeItem('len_currentUser');
+                    return null;
+                }
+
+                if (new Date(user.expiresAt).getTime() <= Date.now()) {
+                    localStorage.removeItem('len_currentUser');
+                    return null;
+                }
+
+                return user;
+            } catch (err) {
+                localStorage.removeItem('len_currentUser');
+                return null;
+            }
+        }
+
+        // Check if user is already logged in
+        if (getCurrentUser()) {
+            showHome();
+        }
+
+        function showRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            clearMessages();
+        }
+
+        function showLogin() {
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+            clearMessages();
+        }
+
+        function clearMessages() {
+            document.querySelectorAll('.error, .success').forEach(el => {
+                el.style.display = 'none';
+            });
+        }
+
+        function showError(elementId, message) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.style.display = 'block';
+        }
+
+        function showSuccess(elementId, message) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.style.display = 'block';
+        }
+
+        function register() {
+            const username = document.getElementById('registerUsername').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirm').value;
+
+            if (!username || !password || !confirm) {
+                showError('registerError', 'Please fill in all fields');
+                return;
+            }
+
+            if (password !== confirm) {
+                showError('registerError', 'Passwords do not match');
+                return;
+            }
+
+            if (password.length < 4) {
+                showError('registerError', 'Password must be at least 4 characters');
+                return;
+            }
+
+            // Get existing users
+            let users = JSON.parse(localStorage.getItem('len_users') || '[]');
+
+            // Check if username already exists
+            if (users.find(u => u.username.toLowerCase() === username.toLowerCase())) {
+                showError('registerError', 'This roleplay name is already taken');
+                return;
+            }
+
+            // Add new user
+            users.push({
+                username: username,
+                password: password,
+                department: null,
+                createdAt: new Date().toISOString()
+            });
+
+            localStorage.setItem('len_users', JSON.stringify(users));
+            
+            showSuccess('registerSuccess', 'Account created successfully! Redirecting...');
+            
+            setTimeout(() => {
+                showLogin();
+                document.getElementById('loginUsername').value = username;
+            }, 1500);
+        }
+
+        function login() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!username || !password) {
+                showError('loginError', 'Please enter your roleplay name and password');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('len_users') || '[]');
+            const user = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+
+            if (user) {
+                localStorage.setItem('len_currentUser', JSON.stringify({
+                    ...user,
+                    expiresAt: new Date(Date.now() + LOGIN_EXPIRY_MS).toISOString()
+                }));
+                showSuccess('loginSuccess', 'Login successful! Redirecting...');
+                
+                setTimeout(() => {
+                    showHome();
+                }, 1000);
+            } else {
+                showError('loginError', 'Invalid roleplay name or password');
+            }
+        }
+
+        function showHome() {
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('registerForm').classList.add('hidden');
+                document.getElementById('unitMDTPage').classList.add('hidden');
+                document.getElementById('civiliansPage').classList.add('hidden');
+                document.getElementById('custodyPage').classList.add('hidden');
+                document.getElementById('openCADsPage').classList.add('hidden');
+                document.getElementById('homePage').classList.remove('hidden');
+                document.getElementById('homeUsername').textContent = user.username;
+                setRandomHomeBackground();
+            }
+        }
+
+        const homeBackgrounds = ['fms.png.png', 'car.png', '1.png', '2.png', '3.png', '4.png', '5.png'];
+
+        function setRandomHomeBackground() {
+            const hero = document.querySelector('.hero');
+            if (!hero) return;
+
+            const currentBackground = hero.style.backgroundImage || '';
+            let randomIndex;
+            let nextBackground;
+
+            if (homeBackgrounds.length === 1) {
+                nextBackground = homeBackgrounds[0];
+            } else {
+                do {
+                    randomIndex = Math.floor(Math.random() * homeBackgrounds.length);
+                    nextBackground = `url('${homeBackgrounds[randomIndex]}')`;
+                } while (nextBackground === currentBackground && homeBackgrounds.length > 1);
+            }
+
+            hero.style.backgroundImage = nextBackground;
+        }
+
+        function goHome() {
+            showHome();
+        }
+
+        function toggleDropdown(dropdownId) {
+            const content = document.getElementById(dropdownId);
+            const btn = content.previousElementSibling;
+            content.classList.toggle('show');
+            btn.classList.toggle('active');
+        }
+
+        function logout() {
+            localStorage.removeItem('len_currentUser');
+            location.reload();
+        }
+
+        function handleDataRequest() {
+            const discordUrl = 'https://discord.gg/T4UjND9guM';
+            window.open(discordUrl, '_blank', 'noopener');
+        }
+
+        function handleLogoutOtherDevices() {
+            alert('Other devices have been logged out.');
+        }
+
+        function handleSyncGroups() {
+            alert('Groups synced successfully.');
+        }
+
+        // Unit MDT Functions
+        let selectedDivision = '';
+        
+        function showUnitMDT() {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('civiliansPage').classList.add('hidden');
+            document.getElementById('custodyPage').classList.add('hidden');
+            document.getElementById('openCADsPage').classList.add('hidden');
+            document.getElementById('unitMDTPage').classList.remove('hidden');
+            document.getElementById('callsignInput').value = '';
+            document.getElementById('vehicleType').value = '';
+            const groupButton = document.getElementById('callsignGroupButton');
+            if (groupButton) {
+                groupButton.textContent = '-- Callsign Groups --';
+            }
+            selectedDivision = '';
+        }
+
+        function selectDivision(division, prefix) {
+            selectedDivision = division;
+            const button = document.getElementById('callsignGroupButton');
+            const finalPrefix = prefix && typeof prefix === 'string' ? prefix : getPrefixFromDivision(division);
+            if (button) {
+                button.textContent = division;
+            }
+            generateCallsign(finalPrefix);
+        }
+
+        function getPrefixFromDivision(division) {
+            if (!division || typeof division !== 'string') {
+                return 'AW';
+            }
+            const normalized = division.toUpperCase();
+            if (normalized.includes('MO8') || normalized.includes('ON')) {
+                return 'ON';
+            }
+            return 'AW';
+        }
+
+        function generateCallsign(prefix) {
+            if (!prefix || typeof prefix !== 'string') {
+                document.getElementById('callsignInput').value = '';
+                return;
+            }
+
+            const normalized = prefix.toUpperCase();
+            let callsign = '';
+
+            if (normalized === 'ON') {
+                callsign = generateUniqueCallsign('ON', 10, 999);
+            } else {
+                callsign = generateUniqueCallsign('AW', 10, 999);
+            }
+
+            document.getElementById('callsignInput').value = callsign;
+        }
+
+        function generateUniqueCallsign(type, min, max) {
+            // Get already used callsigns
+            let usedCallsigns = JSON.parse(localStorage.getItem('len_usedCallsigns') || '[]');
+            
+            // Try to find an unused callsign
+            let attempts = 0;
+            let newCallsign = '';
+            
+            while (attempts < 100) {
+                const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+                newCallsign = type + '-' + randomNumber;
+                
+                if (!usedCallsigns.includes(newCallsign)) {
+                    // Add to used callsigns
+                    usedCallsigns.push(newCallsign);
+                    localStorage.setItem('len_usedCallsigns', JSON.stringify(usedCallsigns));
+                    return newCallsign;
+                }
+                attempts++;
+            }
+            
+            // If all taken, just return a random one
+            const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+            return type + '-' + randomNumber;
+        }
+
+        function bookOn() {
+            const callsign = document.getElementById('callsignInput').value.trim();
+            const vehicleType = document.getElementById('vehicleType').value.trim();
+            
+            if (!callsign || !vehicleType) {
+                alert('Please enter a callsign and vehicle type');
+                return;
+            }
+            
+            alert('Booked on as: ' + callsign + ' - ' + vehicleType);
+        }
+
+        // Civilians Page Functions
+        function selectMDT(option) {
+            if (option === 'Unit MDT') {
+                showUnitMDT();
+            } else if (option === 'Civilians') {
+                showCivilians();
+            } else if (option === 'Custody') {
+                showCustody();
+            } else if (option === 'Open CADs') {
+                showOpenCADs();
+            }
+        }
+
+        function showCustody() {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('unitMDTPage').classList.add('hidden');
+            document.getElementById('civiliansPage').classList.add('hidden');
+            document.getElementById('openCADsPage').classList.add('hidden');
+            document.getElementById('custodyPage').classList.remove('hidden');
+        }
+
+        function showOpenCADs() {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('unitMDTPage').classList.add('hidden');
+            document.getElementById('civiliansPage').classList.add('hidden');
+            document.getElementById('custodyPage').classList.add('hidden');
+            document.getElementById('openCADsPage').classList.remove('hidden');
+        }
+
+        function showCivilians() {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('unitMDTPage').classList.add('hidden');
+            document.getElementById('custodyPage').classList.add('hidden');
+            document.getElementById('openCADsPage').classList.add('hidden');
+            document.getElementById('civiliansPage').classList.remove('hidden');
+            loadCalls();
+        }
+
+        function loadCalls() {
+            const callList = document.getElementById('callList');
+            
+            // Fetch calls from ERLC server
+            fetch(ERLC_SERVER_URL, {
+                method: 'GET',
+                headers: { 
+                    'Authorization': 'Bearer ' + ERLC_API_KEY
+                }
+            })
+            .then(res => res.json())
+            .then(calls => {
+                if (!calls || calls.length === 0) {
+                    callList.innerHTML = '<p style="color: #4a6fa5; text-align: center;">No active calls</p>';
+                    return;
+                }
+                
+                callList.innerHTML = calls.map(call => `
+                    <div class="call-item">
+                        <div class="call-id">Call ID: ${call.id}</div>
+                        <div class="call-desc">${call.description}</div>
+                        <div class="call-status pending">Pending</div>
+                        <button class="complete-btn" onclick="completeCall(${call.id})">Mark Complete</button>
+                    </div>
+                `).join('');
+            })
+            .catch(err => {
+                console.log('Error fetching calls:', err);
+                callList.innerHTML = '<p style="color: #4a6fa5; text-align: center;">No active calls</p>';
+            });
+        }
+
+        function createNewCall() {
+            const description = prompt('Enter call description:');
+            if (!description) return;
+            
+            let calls = JSON.parse(localStorage.getItem('len_calls') || '[]');
+            
+            // Generate unique call ID from 1-999
+            let callId;
+            let attempts = 0;
+            do {
+                callId = Math.floor(Math.random() * 999) + 1;
+                attempts++;
+            } while (calls.find(c => c.id === callId) && attempts < 100);
+            
+            calls.push({
+                id: callId,
+                description: description,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            });
+            
+            localStorage.setItem('len_calls', JSON.stringify(calls));
+            loadCalls();
+            
+            // Send to ERLC server
+            sendToERLC('createCall', { callId: callId, description: description });
+        }
+
+        function completeCall(callId) {
+            // Send complete request to ERLC server
+            fetch(ERLC_SERVER_URL + '/' + callId, {
+                method: 'DELETE',
+                headers: { 
+                    'Authorization': 'Bearer ' + ERLC_API_KEY
+                }
+            })
+            .then(() => loadCalls())
+            .catch(err => console.log('Error completing call:', err));
+        }
+
+        // ERLC Server Connection
+        const ERLC_API_KEY = 'UYNCTkQuuGXPJjXtAUUY-knVhwjXKEYMzBuHllwQOiotLocSUELotSfuUTQNg';
+        const ERLC_SERVER_URL = 'https://api.erlc.dev/v1/calls';
+
+        function sendToERLC(action, data) {
+            if (!ERLC_SERVER_URL) return;
+            
+            fetch(ERLC_SERVER_URL, {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + ERLC_API_KEY
+                },
+                body: JSON.stringify({ action: action, ...data })
+            }).catch(err => console.log('ERLC connection error:', err));
+        }
+    </script>
+</body>
+</html>
